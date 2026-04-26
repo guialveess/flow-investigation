@@ -17,7 +17,8 @@ import '@xyflow/react/dist/style.css'
 import {
   DndContext,
   DragOverlay,
-  PointerSensor,
+  MouseSensor,
+  TouchSensor,
   useSensor,
   useSensors,
   type DragStartEvent,
@@ -106,7 +107,10 @@ export function FlowCanvas() {
     [removeGroup],
   )
 
-  const sensors = useSensors(useSensor(PointerSensor, { activationConstraint: { distance: 8 } }))
+  const sensors = useSensors(
+    useSensor(MouseSensor, { activationConstraint: { distance: 8 } }),
+    useSensor(TouchSensor, { activationConstraint: { delay: 300, tolerance: 8 } }),
+  )
   const [activeDragClue, setActiveDragClue] = useState<Clue | null>(null)
 
   const findClueGroup = useCallback(
@@ -170,6 +174,7 @@ export function FlowCanvas() {
         nodeTypes={nodeTypes}
         colorMode="dark"
         deleteKeyCode={['Backspace', 'Delete']}
+        connectionRadius={50}
         fitView
       >
         <Background color="#3f3f46" gap={24} />
