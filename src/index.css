@@ -69,3 +69,10 @@ body,
   max-width: 13px;
   max-height: 13px;
 }
+
+@media (hover: none) {
+  .react-flow__handle {
+    width: 20px !important;
+    height: 20px !important;
+  }
+}

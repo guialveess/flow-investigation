@@ -94,7 +94,7 @@ export const ClueCard = memo(function ClueCard({ clue, groupId }: Props) {
           )}
         </div>
 
-        <div className="flex-shrink-0 flex flex-col gap-1 opacity-0 group-hover/card:opacity-100 transition-opacity">
+        <div className="flex-shrink-0 flex flex-col gap-1 opacity-100 [@media(hover:hover)]:opacity-0 [@media(hover:hover)]:group-hover/card:opacity-100 transition-opacity">
           <Button
             variant="ghost"
             size="sm"
