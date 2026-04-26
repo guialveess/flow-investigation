@@ -17,7 +17,6 @@ interface Props {
   open: boolean
   onClose: () => void
   clue: Clue
-  groupId: string
   onSave: (updates: Partial<Omit<Clue, 'id'>>) => void
 }
 

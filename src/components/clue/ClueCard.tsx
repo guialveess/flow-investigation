@@ -119,7 +119,6 @@ export const ClueCard = memo(function ClueCard({ clue, groupId }: Props) {
         open={editOpen}
         onClose={() => setEditOpen(false)}
         clue={clue}
-        groupId={groupId}
         onSave={handleSave}
       />
     </>

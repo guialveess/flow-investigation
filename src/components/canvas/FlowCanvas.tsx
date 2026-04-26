@@ -1,6 +1,4 @@
-import { memo, useState, useCallback, useEffect, type ComponentType } from 'react'
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
-type AnyComponentType = ComponentType<any>
+import { memo, useState, useCallback, useEffect } from 'react'
 import {
   ReactFlow,
   Background,
@@ -10,6 +8,7 @@ import {
   type Connection,
   type Node,
   type Edge,
+  type NodeTypes,
   type OnNodeDrag,
   type MarkerType,
 } from '@xyflow/react'
@@ -30,7 +29,7 @@ import { useInvestigationStore } from '../../store/investigationStore'
 import { GroupNode } from '../group/GroupNode'
 import type { Group, Clue } from '../../types'
 
-const nodeTypes: Record<string, AnyComponentType> = { groupNode: GroupNode }
+const nodeTypes: NodeTypes = { groupNode: GroupNode }
 
 const EDGE_DEFAULTS = {
   style: { stroke: '#FF8289', strokeWidth: 2, strokeDasharray: '6 3' },
@@ -71,6 +70,12 @@ export function FlowCanvas() {
 
   const [nodes, setNodes, onNodesChange] = useNodesState(groups.map(groupToNode))
   const [edges, setEdges, onEdgesChange] = useEdgesState(connections.map(connToEdge))
+  const [activeDragClue, setActiveDragClue] = useState<Clue | null>(null)
+
+  const sensors = useSensors(
+    useSensor(MouseSensor, { activationConstraint: { distance: 8 } }),
+    useSensor(TouchSensor, { activationConstraint: { delay: 300, tolerance: 8 } }),
+  )
 
   useEffect(() => {
     setNodes((nds) =>
@@ -106,12 +111,6 @@ export function FlowCanvas() {
     (deleted: Node[]) => deleted.forEach((n) => removeGroup(n.id)),
     [removeGroup],
   )
-
-  const sensors = useSensors(
-    useSensor(MouseSensor, { activationConstraint: { distance: 8 } }),
-    useSensor(TouchSensor, { activationConstraint: { delay: 300, tolerance: 8 } }),
-  )
-  const [activeDragClue, setActiveDragClue] = useState<Clue | null>(null)
 
   const findClueGroup = useCallback(
     (clueId: string) => {
