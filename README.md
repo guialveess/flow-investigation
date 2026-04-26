@@ -1,5 +1,7 @@
 # Flow Investigation
 
+![Flow Investigation](public/screenshot.png)
+
 Quadro de investigação interativo para organizar pistas, evidências e conexões entre grupos de informações.
 
 ## Funcionalidades
