@@ -1,75 +1,43 @@
-# React + TypeScript + Vite
+# Flow Investigation
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Quadro de investigação interativo para organizar pistas, evidências e conexões entre grupos de informações.
 
-Currently, two official plugins are available:
+## Funcionalidades
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- **Grupos** — crie categorias para organizar suas pistas, arraste e reposicione livremente no canvas
+- **Pistas** — adicione pistas de texto, imagem, vídeo ou áudio dentro de cada grupo
+- **Conexões** — conecte grupos entre si arrastando de uma porta para outra
+- **Drag & Drop** — reordene pistas dentro do grupo ou mova entre grupos
+- **Undo / Redo** — desfaça e refaça qualquer ação com `Ctrl+Z` / `Ctrl+Y`
+- **Exportar** — exporte todo o estado do quadro como JSON
 
-## React Compiler
+## Tecnologias
 
-The React Compiler is enabled on this template. See [this documentation](https://react.dev/learn/react-compiler) for more information.
+| Lib | Uso |
+|-----|-----|
+| [React](https://react.dev) + [TypeScript](https://www.typescriptlang.org) | Base da aplicação |
+| [React Flow](https://reactflow.dev) | Canvas com nós, arestas e conexões |
+| [DnD Kit](https://dndkit.com) | Drag & drop de pistas entre grupos |
+| [Zustand](https://zustand.docs.pmnd.rs) | Gerenciamento de estado global |
+| [HeroUI](https://heroui.com) | Componentes de interface |
+| [Vite](https://vitejs.dev) | Bundler e dev server |
 
-Note: This will impact Vite dev & build performances.
+## Como rodar
 
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+bun install
+bun run dev
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+## Estrutura
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```
+src/
+├── components/
+│   ├── canvas/       # FlowCanvas (React Flow)
+│   ├── clue/         # ClueCard, ClueEditorModal, ClueMediaPreview
+│   ├── group/        # GroupNode, GroupHeader
+│   └── toolbar/      # Toolbar
+├── store/            # investigationStore (Zustand + undo/redo)
+└── types/            # Tipos de domínio (Group, Clue, Connection)
 ```

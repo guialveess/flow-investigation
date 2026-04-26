@@ -1,19 +1,13 @@
 @import "@heroui/styles";
 
-[data-slot="input-wrapper"][data-focus-within="true"],
-[data-slot="input-wrapper"][data-focused="true"],
-[data-slot="input-wrapper"]:focus-within {
+textarea:focus,
+textarea[data-focused="true"],
+input:focus,
+input[data-focused="true"] {
   outline: none !important;
   box-shadow: none !important;
-  border-color: var(--border) !important;
-}
-
-textarea[data-slot="input"]:focus,
-textarea[data-slot="input"]:focus-visible,
-input[data-slot="input"]:focus,
-input[data-slot="input"]:focus-visible {
-  outline: none !important;
-  box-shadow: none !important;
+  --tw-ring-shadow: 0 0 #0000 !important;
+  border-color: var(--color-field-border) !important;
 }
 
 html,
